@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block css %}
+    <link rel="stylesheet" href="{% static 'css/documents.css' %}">
+{% endblock %}
+
+{% block content %}
+<section id="documents" class="container">
+    <h2 class="section-title">Legal Document Templates</h2>
+    <p class="subtitle">Free, customizable legal documents for common situations</p>
+    
+    <div class="document-categories">
+        <a href="?category=all" class="category-btn {% if current_category == 'all' %}active{% endif %}">All Documents</a>
+        {% for value, name in categories.items %}
+            <a href="?category={{ value }}" class="category-btn {% if current_category == value %}active{% endif %}">{{ name }}</a>
+        {% endfor %}
+    </div>
+    
+    <div class="documents-grid">
+        {% for document in documents %}
+        <div class="document-card">
+            <div class="document-image">
+                {{ document.get_category_icon }}
+            </div>
+            <div class="document-info">
+                <h3>{{ document.title }}</h3>
+                <div class="document-meta">
+                    <span class="tag {{ document.category }}">{{ document.get_category_display }}</span>
+                    <span>{{ document.last_updated|date:"M d, Y" }}</span>
+                </div>
+                <p class="document-description">{{ document.description }}</p>
+                <a href="{% url 'document_detail' document.id %}" class="btn">Customize & Download</a>
+            </div>
+        </div>
+        {% empty %}
+        <div class="card"><p>No documents found in this category.</p></div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

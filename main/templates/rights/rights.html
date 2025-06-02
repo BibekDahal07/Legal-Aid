@@ -1,0 +1,109 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/rights.css' %}">
+<style>
+    /* Restore original search style */
+    .search-container {
+        position: relative;
+        margin-bottom: 1.5rem;
+    }
+    
+    #rights-search {
+        width: 100%;
+        padding: 0.8rem 2.5rem 0.8rem 1rem;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        font-size: 1rem;
+    }
+    
+    .search-container::after {
+        content: "🔍";
+        position: absolute;
+        right: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 1.2rem;
+        pointer-events: none;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<section id="rights" class="container">
+    <h2 class="section-title">Know Your Legal Rights</h2>
+    
+    <!-- Reliable Search Form -->
+    <div class="search-container">
+        <form method="GET" action="{% url 'rights' %}" id="search-form">
+            <input type="text" name="search" id="rights-search" 
+                   placeholder="Search rights..." value="{{ search_term }}"
+                   autocomplete="off">
+            <button type="submit" style="display: none;"></button>
+        </form>
+    </div>
+    
+    <div class="rights-categories" id="rights-container">
+        {% for category, rights in categories.items %}
+        <div class="rights-category card">
+            <h3>{{ category }}</h3>
+            <div class="topics-list">
+                {% for right in rights %}
+                <div class="topic">
+                    <h4>{{ right.title }}</h4>
+                    <p>{{ right.summary }}</p>
+                    <button class="btn" onclick="showMore('right-{{ right.id }}')">
+                        Read More
+                    </button>
+                    <div id="right-{{ right.id }}" class="more-info" style="display: none;">
+                        {% if right.image_url %}
+                        <img src="{{ right.image_url }}" alt="{{ right.title }}" class="right-image">
+                        {% endif %}
+                        <p>{{ right.detailed_info }}</p>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% empty %}
+        <div class="no-results">
+            <p>No rights found matching your search.</p>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
+
+{% block js %}
+<script>
+// Reliable search implementation
+document.getElementById('search-form').addEventListener('submit', function(e) {
+    e.preventDefault(); // Prevent default form submission
+    const searchTerm = document.getElementById('rights-search').value.trim();
+    const url = new URL(window.location.href);
+    
+    if (searchTerm) {
+        url.searchParams.set('search', searchTerm);
+    } else {
+        url.searchParams.delete('search');
+    }
+    
+    window.location.href = url.toString();
+});
+
+// Show/hide detailed info
+function showMore(id) {
+    const element = document.getElementById(id);
+    const button = event.target;
+    if (element.style.display === 'none') {
+        element.style.display = 'block';
+        button.textContent = 'Show Less';
+        element.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    } else {
+        element.style.display = 'none';
+        button.textContent = 'Read More';
+    }
+}
+</script>
+{% endblock %}

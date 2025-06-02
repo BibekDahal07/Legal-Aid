@@ -1,0 +1,42 @@
+{% load custom_filters %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>{{ document.title }}</title>
+    <style>
+        body { font-family: Arial, 
+            sans-serif; 
+            line-height: 1.6; 
+        }
+        h1 { 
+            color: #2c3e50; 
+            border-bottom: 2px solid #3498db; 
+        }
+        .field { 
+            margin-bottom: 15px; 
+        }
+        .field-label { 
+            font-weight: bold; 
+        }
+        .field-value { 
+            margin-left: 20px; 
+        }
+    </style>
+
+</head>
+<body>
+    <h1>{{ document.title }}</h1>
+    <p>Generated on {{ now|date:"F j, Y" }}</p>
+    
+    <hr>
+    
+    {% for field in fields %}
+    <div class="field">
+        <div class="field-label">{{ field.label }}:</div>
+        <div class="field-value">{{ form_data|get_item:field.name|default:"Not provided" }}</div>
+    </div>
+    {% endfor %}
+</body>
+</html>

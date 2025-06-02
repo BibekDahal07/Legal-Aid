@@ -1,0 +1,224 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emergency Legal Help | LegalAid</title>
+    <link rel="stylesheet" href="{% static 'css/emergency.css' %}">
+</head>
+<body>
+    <header>
+        <h1>LegalAid</h1>
+        <nav>
+            <ul>
+                <li><a href="{% url 'home' %}">Home</a></li>
+                <li><a href="{% url 'rights' %}">Legal Rights</a></li>
+                <li><a href="{% url 'lawyers' %}">Find a Lawyer</a></li>
+                <li><a href="{% url 'forum' %}">Forum</a></li>
+                <li><a href="{% url 'documents' %}">Templates</a></li>
+                <li><a href="{% url 'emergency' %}">Emergency</a></li>
+                
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="emergency" class="container">
+            <div class="emergency-header">
+                <h2>Immediate Legal Help</h2>
+                <p>If you're in immediate danger or facing a legal emergency, contact these resources right away.</p>
+            </div>
+
+            <div class="emergency-alert">
+                <strong>Important:</strong> This page contains critical contact information for legal emergencies. 
+                If you're in immediate physical danger, please call 911 or your local emergency number first.
+            </div>
+
+            <div class="emergency-categories">
+                <button class="category-btn active" data-category="all">All Resources</button>
+                <button class="category-btn" data-category="violence">Domestic Violence</button>
+                <button class="category-btn" data-category="arrest">Arrest & Detention</button>
+                <button class="category-btn" data-category="housing">Housing Emergency</button>
+                <button class="category-btn" data-category="immigration">Immigration</button>
+                <button class="category-btn" data-category="rights">Civil Rights</button>
+            </div>
+            
+            <div class="resources-grid" id="resources-container">
+                <!-- Resource cards will be inserted here -->
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2023 LegalAid. This information is provided for emergency reference only.</p>
+    </footer>
+
+    <script >
+        const emergencyResources = [
+    {
+        id: 1,
+        title: "National Domestic Violence Hotline",
+        category: "violence",
+        description: "24/7 confidential support for anyone experiencing domestic violence or abuse.",
+        phone: "1-800-799-7233",
+        text: "Text START to 88788",
+        website: "https://www.thehotline.org",
+        icon: "👩‍👦",
+        languages: ["English", "Spanish", "200+ other languages"]
+    },
+    {
+        id: 2,
+        title: "National Suicide Prevention Lifeline",
+        category: "violence",
+        description: "Free, confidential support for people in distress, 24/7.",
+        phone: "988",
+        website: "https://988lifeline.org",
+        icon: "🧠",
+        languages: ["English", "Spanish"]
+    },
+    {
+        id: 3,
+        title: "Legal Aid Hotline",
+        category: "all",
+        description: "Free legal assistance for low-income individuals facing critical legal issues.",
+        phone: "1-800-529-4045",
+        website: "https://www.lsc.gov/find-legal-aid",
+        icon: "⚖️",
+        languages: ["English"]
+    },
+    {
+        id: 4,
+        title: "Immigration Detention Hotline",
+        category: "immigration",
+        description: "Help for immigrants in detention and their families.",
+        phone: "1-888-351-4024",
+        website: "https://www.freedomforimmigrants.org/detention-hotline",
+        icon: "🌎",
+        languages: ["English", "Spanish"]
+    },
+    {
+        id: 5,
+        title: "Tenant Rights Hotline",
+        category: "housing",
+        description: "Emergency assistance for tenants facing illegal eviction or unsafe conditions.",
+        phone: "1-800-669-9777",
+        website: "https://www.hud.gov/topics/rental_assistance/tenantrights",
+        icon: "🏠",
+        languages: ["English", "Spanish"]
+    },
+    {
+        id: 6,
+        title: "ACLU National Prison Project",
+        category: "arrest",
+        description: "Legal assistance for prisoners' rights and unconstitutional conditions.",
+        phone: "1-212-549-2500",
+        website: "https://www.aclu.org/issues/prisoners-rights",
+        icon: "🔗",
+        languages: ["English"]
+    },
+    {
+        id: 7,
+        title: "Police Misconduct Hotline",
+        category: "rights",
+        description: "Report police misconduct and get legal referrals.",
+        phone: "1-844-428-7366",
+        website: "https://www.justice.gov/crt/contact-police-misconduct",
+        icon: "👮",
+        languages: ["English", "Spanish"]
+    },
+    {
+        id: 8,
+        title: "Disability Rights Emergency",
+        category: "rights",
+        description: "Immediate assistance for disability discrimination cases.",
+        phone: "1-800-514-0301",
+        website: "https://www.ada.gov/",
+        icon: "♿",
+        languages: ["English"]
+    }
+];
+
+// Initialize the page
+document.addEventListener('DOMContentLoaded', function() {
+    renderResources();
+    setupEventListeners();
+});
+
+// Render resources based on current filter
+function renderResources(filter = 'all') {
+    const container = document.getElementById('resources-container');
+    container.innerHTML = '';
+
+    const filteredResources = filter === 'all' 
+        ? emergencyResources 
+        : emergencyResources.filter(res => res.category === filter);
+
+    if (filteredResources.length === 0) {
+        container.innerHTML = '<div class="card"><p>No resources found in this category.</p></div>';
+        return;
+    }
+
+    filteredResources.forEach(resource => {
+        const resourceCard = document.createElement('div');
+        resourceCard.className = 'resource-card';
+        resourceCard.innerHTML = `
+            <div class="resource-image">
+                ${resource.icon}
+            </div>
+            <div class="resource-info">
+                <h3>${resource.title}</h3>
+                <p class="resource-description">${resource.description}</p>
+                <div class="contact-methods">
+                    ${resource.phone ? `
+                        <div class="contact-method">
+                            <span class="contact-icon">📞</span>
+                            <span><a href="tel:${resource.phone.replace(/-/g, '')}">${resource.phone}</a></span>
+                        </div>
+                    ` : ''}
+                    ${resource.text ? `
+                        <div class="contact-method">
+                            <span class="contact-icon">💬</span>
+                            <span><a href="sms:${resource.text.match(/[\d]+/)[0]}">${resource.text}</a></span>
+                        </div>
+                    ` : ''}
+                    ${resource.website ? `
+                        <div class="contact-method">
+                            <span class="contact-icon">🌐</span>
+                            <span><a href="${resource.website}" target="_blank">Website</a></span>
+                        </div>
+                    ` : ''}
+                    ${resource.languages ? `
+                        <div class="contact-method">
+                            <span class="contact-icon">🗣</span>
+                            <span>Languages: ${resource.languages.join(', ')}</span>
+                        </div>
+                    ` : ''}
+                </div>
+                ${resource.phone ? `
+                    <a href="tel:${resource.phone.replace(/-/g, '')}" class="btn btn-call">Call Now</a>
+                ` : ''}
+                ${resource.website ? `
+                    <a href="${resource.website}" target="_blank" class="btn btn-text">Visit Website</a>
+                ` : ''}
+            </div>
+        `;
+        container.appendChild(resourceCard);
+    });
+}
+
+// Set up event listeners
+function setupEventListeners() {
+    // Category filter buttons
+    document.querySelectorAll('.category-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            document.querySelectorAll('.category-btn').forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+            renderResources(this.dataset.category);
+        });
+    });
+}
+    </script>
+</body>
+</html>

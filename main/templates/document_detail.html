@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block css %}
+    <link rel="stylesheet" href="{% static 'css/documents.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="container-doc">
+    <h2>Customize {{ document.title }}</h2>
+    
+    <form method="post" action="{% url 'generate_document' document.id %}">
+        {% csrf_token %}
+        
+        {% for field in fields %}
+        <div class="form-group">
+            {% if field.field_type == 'textarea' %}
+                <label for="{{ field.name }}">{{ field.label }}{% if field.required %}*{% endif %}</label>
+                <textarea id="{{ field.name }}" name="{{ field.name }}" {% if field.required %}required{% endif %}></textarea>
+            
+            {% elif field.field_type == 'select' %}
+                <label for="{{ field.name }}">{{ field.label }}{% if field.required %}*{% endif %}</label>
+                <select id="{{ field.name }}" name="{{ field.name }}" {% if field.required %}required{% endif %}>
+                    {% for option in field.get_options_list %}
+                    <option value="{{ option }}">{{ option }}</option>
+                    {% endfor %}
+                </select>
+            
+            {% elif field.field_type == 'checkbox' %}
+                <label>
+                    <input type="checkbox" id="{{ field.name }}" name="{{ field.name }}">
+                    {{ field.label }}
+                </label>
+            
+            {% else %}
+                <label for="{{ field.name }}">{{ field.label }}{% if field.required %}*{% endif %}</label>
+                <input type="{{ field.field_type }}" id="{{ field.name }}" name="{{ field.name }}" {% if field.required %}required{% endif %}>
+            {% endif %}
+        </div>
+        {% endfor %}
+        
+        <div class="form-group">
+            <button type="submit" class="btn">Generate Document</button>
+            <a href="{% url 'documents' %}" class="btn btn-outline">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

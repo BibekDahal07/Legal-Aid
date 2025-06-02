@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}LegalAid{% endblock %}</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    {% block css %}{% endblock %}
+</head>
+<body>
+    <header>
+        <h1>LegalAid</h1>
+        <nav>
+            <ul>
+                <li><a href="{% url 'home' %}">Home</a></li>
+                <li><a href="{% url 'rights' %}">Legal Rights</a></li>
+                <li><a href="{% url 'lawyers' %}">Find a Lawyer</a></li>
+                <li><a href="{% url 'forum' %}">Forum</a></li>
+                <li><a href="{% url 'documents' %}">Templates</a></li>
+                <li><a href="{% url 'emergency' %}">Emergency</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <p>© {% now "Y" %} LegalAid. This is not real legal advice. For demonstration purposes only.</p>
+    </footer>
+
+    {% block js %}{% endblock %}
+</body>
+</html>

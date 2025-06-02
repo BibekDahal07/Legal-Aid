@@ -1,0 +1,83 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Legal Forum | LegalAid</title>
+    <link rel="stylesheet" href="{% static 'css/forum.css' %}">
+</head>
+<body>
+    <header>
+        <h1>LegalAid</h1>
+        <nav>
+            <ul>
+                <li><a href="{% url 'home' %}">Home</a></li>
+                <li><a href="{% url 'rights' %}">Legal Rights</a></li>
+                <li><a href="{% url 'lawyers' %}">Find a Lawyer</a></li>
+                <li><a href="{% url 'forum' %}">Forum</a></li>
+                <li><a href="{% url 'documents' %}">Templates</a></li>
+                <li><a href="{% url 'emergency' %}">Emergency</a></li>
+                
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="forum" class="container">
+            <div class="forum-header">
+                <h2 class="section-title">Legal Forum</h2>
+                <button id="new-post-btn" class="btn">+ New Post</button>
+            </div>
+
+            <div class="forum-tabs">
+                <div class="forum-tab active" data-tab="all">All Questions</div>
+                <div class="forum-tab" data-tab="employment">Employment</div>
+                <div class="forum-tab" data-tab="housing">Housing</div>
+                <div class="forum-tab" data-tab="family">Family</div>
+                <div class="forum-tab" data-tab="consumer">Consumer</div>
+            </div>
+
+            <div class="forum-post-form card" id="post-form" style="display: none;">
+                <h3>Ask a Question</h3>
+                <div class="form-group">
+                    <input type="text" id="post-title" placeholder="Title of your question">
+                </div>
+                <div class="form-group">
+                    <select id="post-category">
+                        <option value="">Select a category</option>
+                        <option value="employment">Employment</option>
+                        <option value="housing">Housing</option>
+                        <option value="family">Family</option>
+                        <option value="consumer">Consumer</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <textarea id="post-content" placeholder="Describe your legal question in detail..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="post-anonymous"> Post anonymously
+                    </label>
+                </div>
+                <div class="form-group">
+                    <button id="submit-post" class="btn">Post Question</button>
+                    <button id="cancel-post" class="btn btn-outline">Cancel</button>
+                </div>
+            </div>
+
+            <div class="forum-posts" id="forum-container">
+                <!-- Posts will be loaded here -->
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2023 LegalAid. This is not real legal advice. For demonstration purposes only.</p>
+    </footer>
+
+    <script src="{% static 'js/forum.js' %}"></script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LegalAid - Simplified Legal Help</title>
+    <link rel="stylesheet" href="{% static 'css/index.css' %}">
+</head>
+<body>
+    <header>
+        <h1>LegalAid</h1>
+        <nav>
+            <ul>
+                <li><a href="{% url 'home' %}">Home</a></li>
+                <li><a href="{% url 'rights' %}">Legal Rights</a></li>
+                <li><a href="{% url 'lawyers' %}">Find a Lawyer</a></li>
+                <li><a href="{% url 'forum' %}">Forum</a></li>
+                <li><a href="{% url 'documents' %}">Templates</a></li>
+                <li><a href="{% url 'emergency' %}">Emergency</a></li>
+                {% if user.is_authenticated %}
+            <li><a href="{% url 'logout' %}">Logout ({{ user.username }})</a></li>
+        {% else %}
+            <li><a href="{% url 'login' %}" class="log">Login</a></li>
+            <li><a href="{% url 'signup' %}" class="sin">Sign Up</a></li>
+        {% endif %}
+                
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h2>Free Legal Help For Everyone</h2>
+            <p>Access legal information, find lawyers, get document templates, and connect with others - all in one place.</p>
+            <a href="{% url 'rights' %}" class="btn">Get Started</a>
+        </section>
+
+        <section class="features">
+            <div class="feature-card">
+                <div class="feature-icon">📜</div>
+                <h3>Know Your Rights</h3>
+                <p>Learn about your legal rights in various situations with our comprehensive guides.</p>
+                <a href="{% url 'rights' %}" class="btn">Explore</a>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">👨‍⚖️</div>
+                <h3>Find a Lawyer</h3>
+                <p>Search our directory to find qualified lawyers in your area.</p>
+                <a href="{% url 'lawyers' %}" class="btn">Search</a>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💬</div>
+                <h3>Legal Forum</h3>
+                <p>Ask questions and get answers from our community.</p>
+                <a href="{% url 'forum' %}" class="btn">Join Discussion</a>
+            </div>
+        </section>
+
+        <section class="features">
+            <div class="feature-card">
+                <div class="feature-icon">📄</div>
+                <h3>Document Templates</h3>
+                <p>Download free legal document templates for common needs.</p>
+                <a href="{% url 'documents' %}" class="btn">Get Templates</a>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🚨</div>
+                <h3>Emergency Help</h3>
+                <p>Immediate assistance for urgent legal situations.</p>
+                <a href="{% url 'emergency' %}" class="btn">Get Help Now</a>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔒</div>
+                <h3>Anonymous Support</h3>
+                <p>Submit your legal questions anonymously.</p>
+                <a href="{% url 'forum' %}" class="btn">Ask Anonymously</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2023 LegalAid. This is not real legal advice. For demonstration purposes only.</p>
+    </footer>
+</body>
+</html>
